@@ -13,8 +13,11 @@ performance/visual pass. The extracted app fingerprints as `1a45eac4a6ee` (full 
 The saved build stamp records 291.181 s total, with 250.689 s for the package command and completed cleanup.
 
 - Automated package checks: the builder reports **8/8 passing** (board evidence #31662).
-- Host/leave: the saved `host-leave-20261111-124453/checks.json` reports **9/9 passing**, clean exit and return to
-  Solo. This remains a single-process lifecycle check, not another machine joining.
+- Host/leave: the previously inspected `host-leave-20261111-124453/checks.json` recorded **9/9 passing**,
+  clean exit and return to Solo. As of 2026-12-03, that temporary directory and raw receipt are unavailable
+  at the recorded location. Retain the result as historical evidence; it cannot currently be rechecked from
+  that file. Recover and preserve the original receipt before reusing it for acceptance; do not reconstruct
+  it from this summary. This was a single-process lifecycle check, not another machine joining.
 - Benchmark evidence: `build/yorimichi_v2/packaged_app_benchmarks/summary.json` and its copied CSVs in the
   producing checkout. The builder records fullscreen 2560×1440 output and an Interactive launch context with
   normal Atelier guards. Dynamic resolution means this is not fixed native 1440p internal rendering.
@@ -32,8 +35,8 @@ silently relabel it aggregate-tree memory or compare it to a different memory me
 **Keep acceptance ledgers separate.** At this review, the extraction root's existing `evidence.json` and
 `verdict.json` still name old fingerprint `0adbb5ab212e` (the verdict records source `7719234597`). They are
 historical and do not accept `1a45eac4a6ee`. Preserve them and choose fresh evidence/verdict paths for the new
-fingerprint using the commands below; do not copy earlier launch/shutdown passes. Current automated host/leave
-and benchmark receipts are useful evidence, but the new package still needs its own recorded manual input,
+fingerprint using the commands below; do not copy earlier launch/shutdown passes. The historical host/leave result
+and available benchmark receipts are useful evidence, but the new package still needs its own recorded manual input,
 travel, gameplay, sound, settings/save persistence, visual and actual two-machine acceptance.
 
 <a id="current-main-checkpoint-2026-11-10"></a>
